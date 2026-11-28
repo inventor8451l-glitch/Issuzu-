@@ -36,17 +36,18 @@ export function SiteFooter() {
               WhatsApp ↗
             </a>
           </div>
+          <div className="footer-admin">
+            <b>ADMINISTRATION</b>
+            <Link href="/admin/login" aria-label="Open admin portal">
+              Admin portal <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
         </div>
       </div>
 
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Isuzu Motors. All rights reserved.</span>
-        <span>
-          Kenya · East Africa
-          <Link className="admin-portal-link" href="/admin/login" aria-label="Open admin portal">
-            Admin portal ↗
-          </Link>
-        </span>
+        <span>Kenya · East Africa</span>
       </div>
     </footer>
   );
