@@ -23,12 +23,6 @@ export function SiteFooter() {
         </div>
 
         <div className="footer-links">
-          <div className="footer-admin">
-            <b>ADMINISTRATION</b>
-            <Link href="/admin/login" aria-label="Open admin portal">
-              Admin portal <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
           <div>
             <b>DISCOVER</b>
             <Link href="/cars">Browse all vehicles</Link>
