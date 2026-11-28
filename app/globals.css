@@ -298,3 +298,117 @@ html{scroll-behavior:smooth}body{background:#f5f5f3;color:#17191b}
 .admin-login-copyright{text-align:center;margin:18px 0 0;color:#697174;font-size:8px;letter-spacing:.15em}
 @media(max-width:750px){.admin-login-page{min-height:calc(100svh - 68px);padding:28px 15px 42px}.admin-login-wrap{width:100%;max-width:480px}.admin-login-back{margin-left:4px}.admin-login-card{border-radius:15px}.admin-login-card h1{font-size:43px}.admin-login-form input{height:56px;font-size:16px}.admin-login-copyright{font-size:7px;letter-spacing:.1em}}
 @media(prefers-reduced-motion:reduce){.admin-login-form input,.admin-login-submit{transition:none}}
+
+
+
+/* Site-wide form contrast and autofill protection */
+.lead-form input:not([type="checkbox"]):not([type="radio"]),
+.lead-form textarea,
+.lead-form select,
+.form-panel input,.form-panel textarea,.form-panel select,
+.form-layout input,.form-layout textarea,.form-layout select{
+  color:#151a1b!important;
+  -webkit-text-fill-color:#151a1b!important;
+  background-color:#f8f9f6!important;
+  border:1px solid #cbd2ca!important;
+  opacity:1!important;
+  caret-color:#b5121b;
+  font-weight:500;
+}
+.lead-form input::placeholder,.lead-form textarea::placeholder,
+.form-panel input::placeholder,.form-panel textarea::placeholder{
+  color:#68716d!important;-webkit-text-fill-color:#68716d!important;opacity:1!important;
+}
+.lead-form input:focus,.lead-form textarea:focus,.lead-form select:focus,
+.form-panel input:focus,.form-panel textarea:focus,.form-panel select:focus{
+  color:#111718!important;-webkit-text-fill-color:#111718!important;
+  background:#fff!important;border-color:#a9b76d!important;outline:0;
+  box-shadow:0 0 0 3px rgba(129,155,59,.16)!important;
+}
+.lead-form input:-webkit-autofill,.lead-form input:-webkit-autofill:hover,
+.lead-form input:-webkit-autofill:focus,.form-panel input:-webkit-autofill{
+  -webkit-text-fill-color:#151a1b!important;
+  box-shadow:0 0 0 1000px #f1f3ef inset!important;
+  caret-color:#b5121b;
+}
+.lead-form select option,.admin-vehicle-form select option{color:#151a1b;background:#fff}
+.lead-form input:disabled,.lead-form textarea:disabled,.lead-form select:disabled{color:#555!important;-webkit-text-fill-color:#555!important;opacity:1!important}
+.lead-form label,.form-panel label{color:#202726!important}
+.lead-form .form-privacy{color:#68716d!important}
+.lead-form .form-message{color:#315d27!important}
+input,textarea,select{color-scheme:light}
+input::placeholder,textarea::placeholder{opacity:1}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline-offset:2px}
+
+/* Admin overview and actionable lead notifications */
+.admin-sidebar>button i.admin-alert-count{background:#e31b23;color:#fff;box-shadow:0 0 0 3px #e31b2320;animation:admin-alert-pulse 2s infinite}
+@keyframes admin-alert-pulse{0%,100%{box-shadow:0 0 0 3px #e31b2318}50%{box-shadow:0 0 0 6px #e31b2300}}
+.admin-overview{display:flex;flex-direction:column;gap:17px}
+.admin-overview-metrics article{position:relative;overflow:hidden}
+.admin-overview-metrics article:after{content:"";position:absolute;right:-20px;top:-30px;width:90px;height:90px;border-radius:50%;background:#d7192008}
+.admin-overview-metrics article span{display:block;margin-top:7px;color:#78817d;font-size:9px}
+.admin-overview-metrics .metric-alert{border-color:#efb8ba;background:linear-gradient(145deg,#fff,#fff7f7)}
+.admin-overview-metrics .metric-alert b{color:#c71922}
+.admin-alert-panel{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 17px;border:1px solid #efc2c4;border-radius:12px;background:linear-gradient(110deg,#fff5f5,#fff)}
+.admin-alert-panel>div{display:flex;align-items:center;gap:12px;min-width:0}
+.admin-alert-panel>div>div{display:flex;flex-direction:column;gap:4px}
+.admin-alert-panel b{font-size:12px;color:#8d151b}
+.admin-alert-panel small{font-size:10px;color:#785c5e;line-height:1.5}
+.admin-live-dot{width:9px;height:9px;flex:none;border-radius:50%;background:#df2029;box-shadow:0 0 0 5px #df20291c}
+.admin-alert-panel button{flex:none;border:0;border-radius:7px;padding:11px 13px;background:#c91821;color:#fff;font-size:10px;font-weight:800}
+.admin-analytics-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(270px,.75fr);gap:15px;align-items:stretch}
+.admin-chart-panel,.admin-stock-panel{min-height:265px}
+.admin-chart-total{font-size:10px;color:#6d7773;font-weight:700}
+.admin-bar-chart{height:155px;display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;padding:8px 3px 0}
+.admin-bar-column{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;min-width:0}
+.admin-bar-column>b{font-size:10px;color:#46514c}
+.admin-bar-track{width:min(28px,70%);height:105px;display:flex;align-items:flex-end;border-radius:8px 8px 3px 3px;background:#f0f2ee;overflow:hidden}
+.admin-bar-track span{display:block;width:100%;min-height:3px;border-radius:8px 8px 2px 2px;background:linear-gradient(180deg,#e74a50,#b91821);transition:height .3s}
+.admin-bar-column small{font-size:9px;color:#858e89}
+.admin-chart-caption{margin:16px 0 0;color:#89918d;font-size:9px;line-height:1.6}
+.admin-stock-row{margin:0 0 17px}
+.admin-stock-row>div:first-child{display:flex;justify-content:space-between;margin-bottom:7px;font-size:10px;color:#59635e}
+.admin-stock-row>div:first-child b{color:#202624}
+.admin-stock-track{height:7px;border-radius:20px;background:#edf0ec;overflow:hidden}
+.admin-stock-track i{display:block;height:100%;border-radius:20px;background:#b71922}
+.admin-stock-track.draft i{background:#c5a04a}.admin-stock-track.available i{background:#718d3e}.admin-stock-track.sold i{background:#4b747d}
+.admin-lower-grid{grid-template-columns:minmax(0,1.1fr) minmax(270px,.9fr)}
+.admin-activity-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #edf0ec}
+.admin-activity-row>div{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.admin-activity-row b{font-size:11px;color:#252b28}
+.admin-activity-row small{font-size:9px;color:#89918d}
+.admin-activity-row em{font-size:9px;color:#758079;font-style:normal;text-transform:capitalize}
+.admin-activity-row em.status-new{color:#c71922;font-weight:800}
+.activity-dot{width:7px;height:7px;border-radius:50%;background:#b9c1bb;flex:none}
+.activity-dot.new{background:#e21f29;box-shadow:0 0 0 4px #e21f2918}
+.admin-insight{padding:12px 0;border-top:1px solid #edf0ec}
+.admin-insight b{font-size:10px;color:#29312d}
+.admin-insight p{margin:5px 0 0;color:#79827d;font-size:9px;line-height:1.6}
+.admin-unread-pill{display:inline-block;padding:5px 8px;border-radius:20px;background:#fff0f0;color:#bf1821;font-size:9px}
+.admin-lead-unread{margin:0 -10px;padding:17px 10px!important;background:linear-gradient(90deg,#fff9f9,#fff);border-top-color:#f2d9da!important}
+.admin-lead-name{display:flex;align-items:center;gap:8px}
+.admin-new-badge{display:inline-flex;align-items:center;padding:3px 6px;border-radius:4px;background:#d71920;color:white;font-size:8px;font-weight:800;letter-spacing:.08em}
+.admin-leads article select{color:#1c2421!important;background-color:#fff!important;-webkit-text-fill-color:#1c2421!important}
+.admin-vehicle-form input,.admin-vehicle-form select,.admin-vehicle-form textarea,.admin-search{
+ color:#202426!important;-webkit-text-fill-color:#202426!important;background:#fafbf9!important;
+}
+.admin-vehicle-form input::placeholder,.admin-vehicle-form textarea::placeholder,.admin-search::placeholder{color:#737d77!important;-webkit-text-fill-color:#737d77!important}
+.admin-vehicle-form input:-webkit-autofill,.admin-vehicle-form input:-webkit-autofill:focus{
+ -webkit-text-fill-color:#202426!important;box-shadow:0 0 0 1000px #fafbf9 inset!important;
+}
+@media(max-width:900px){.admin-analytics-grid,.admin-lower-grid{grid-template-columns:1fr}}
+@media(max-width:750px){
+ .admin-sidebar{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .admin-sidebar>button{min-width:0;padding:9px 2px!important}
+ .admin-sidebar>button>span{font-size:17px!important}
+ .admin-sidebar>button{font-size:9px!important}
+ .admin-sidebar>button i{font-size:8px!important;margin-left:0!important}
+ .admin-alert-panel{align-items:flex-start;flex-direction:column}
+ .admin-alert-panel button{width:100%}
+ .admin-analytics-grid{grid-template-columns:1fr}
+ .admin-chart-panel,.admin-stock-panel{min-height:auto}
+ .admin-overview-metrics article span{font-size:8px}
+ .admin-bar-chart{gap:6px}
+ .admin-lead-unread{margin:0 -5px;padding:15px 5px!important}
+ .form-layout .lead-form input,.form-layout .lead-form select,.form-layout .lead-form textarea{font-size:16px!important}
+}
