@@ -140,3 +140,32 @@ html{scroll-behavior:smooth}body{background:#f5f5f3;color:#17191b}
 .mobile-drawer>a:not(.drawer-whatsapp):not(.drawer-call){background:rgba(255,255,255,.025)!important}
 .mobile-drawer>a:not(.drawer-whatsapp):not(.drawer-call):hover{background:rgba(255,255,255,.075)!important}
 @media(max-width:750px){.mobile-drawer{background-color:rgba(6,8,10,.96)!important}}
+
+
+/* Clear, accessible admin portal entry in the footer */
+.admin-portal-link{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-left:18px;
+  color:var(--lime)!important;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  text-decoration:none;
+  transition:color .2s ease,opacity .2s ease;
+}
+.admin-portal-link:hover{
+  color:#fff!important;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+.admin-portal-link:focus-visible{
+  outline:2px solid var(--lime);
+  outline-offset:4px;
+  border-radius:2px;
+}
+@media(max-width:750px){
+  .admin-portal-link{margin-left:12px}
+}
