@@ -40,9 +40,8 @@ export function SiteFooter() {
       </div>
 
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} Isuzu Motors. All rights reserved.</span>
+        <Link className="footer-copyright-trigger" href="/admin/login" aria-label="Copyright information">© {new Date().getFullYear()} Isuzu Motors. All rights reserved.</Link>
         <span>Kenya · East Africa</span>
-        <Link className="footer-admin-link" href="/admin/login">Admin portal ↗</Link>
       </div>
     </footer>
   );
