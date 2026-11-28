@@ -42,6 +42,7 @@ export function SiteFooter() {
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Isuzu Motors. All rights reserved.</span>
         <span>Kenya · East Africa</span>
+        <Link className="footer-admin-link" href="/admin/login">Admin portal ↗</Link>
       </div>
     </footer>
   );
