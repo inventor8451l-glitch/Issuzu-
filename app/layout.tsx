@@ -18,8 +18,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body>
+    <html lang="en" style={{ backgroundColor: "#050608", colorScheme: "dark" }}>
+      <head>
+        <style>{`
+          html, body {
+            margin: 0;
+            min-height: 100%;
+            background: #050608 !important;
+          }
+          body { background-color: #050608 !important; }
+        `}</style>
+      </head>
+      <body style={{ backgroundColor: "#050608" }}>
         <CinematicIntro />
         <SiteHeader />
         <main>{children}</main>
