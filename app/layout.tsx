@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ContactFloat } from "@/components/contact-float";
 import { MobileBar } from "@/components/mobile-bar";
-import { CinematicIntro } from "@/components/cinematic-intro";
+import { BrandIntro } from "@/components/brand-intro";
 
 export const metadata: Metadata = {
   title: {
@@ -30,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         `}</style>
       </head>
       <body style={{ backgroundColor: "#050608" }}>
-        <CinematicIntro />
+        <BrandIntro />
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
