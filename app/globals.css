@@ -83,7 +83,7 @@ html{scroll-behavior:smooth}body{background:#f5f5f3;color:#17191b}
 .vehicle-filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 20px}.vehicle-filters button{border:1px solid #d9dcda;background:transparent;border-radius:999px;padding:10px 15px;font-size:10px;font-weight:700;color:#555b5d;cursor:pointer;transition:all .2s}.vehicle-filters button:hover,.vehicle-filters button.active{background:#111416;border-color:#111416;color:white;box-shadow:0 6px 16px #11141620}
 .browser-result-count{font-size:11px;color:#777;margin:12px 0 20px}.browser-result-count b{font-size:15px;color:#17191b}.browser-result-count span{margin-left:12px;color:#999}
 .cars-page .page-title{margin-bottom:26px}.cars-page .page-title h1{font-size:clamp(40px,5.3vw,70px)}.cars-page .vehicle-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.cars-page .vehicle-photo{height:245px}
-.site-footer .staff-access{margin-left:18px;color:#6d7475;font-size:9px;letter-spacing:.06em;opacity:.75}.site-footer .staff-access:hover{color:#e31b23;opacity:1}
+
 .admin-workspace{min-height:calc(100vh - 82px);display:grid;grid-template-columns:245px minmax(0,1fr);background:#f2f3f1;color:#191c1e}
 .admin-sidebar{position:sticky;top:82px;height:calc(100vh - 82px);background:#090c0e;color:white;padding:26px 16px;display:flex;flex-direction:column}
 .admin-brand{display:flex;flex-direction:column;padding:5px 12px 32px;border-bottom:1px solid #ffffff1b}.admin-brand b{font:900 25px Manrope;color:#e31b23;letter-spacing:-.06em}.admin-brand span{font-size:8px;letter-spacing:.2em;color:#9da5a6;margin-top:5px}
@@ -168,4 +168,39 @@ html{scroll-behavior:smooth}body{background:#f5f5f3;color:#17191b}
 }
 @media(max-width:750px){
   .admin-portal-link{margin-left:12px}
+}
+
+
+/* Admin portal sits in the main footer, clear of the fixed mobile navigation */
+.footer-admin a{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  width:max-content;
+  min-height:42px;
+  padding:0 14px;
+  border:1px solid rgba(227,27,35,.55);
+  border-radius:999px;
+  color:#fff!important;
+  background:rgba(227,27,35,.10);
+  font-size:11px!important;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-decoration:none;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.footer-admin a:hover{
+  background:rgba(227,27,35,.24);
+  border-color:#e31b23;
+  transform:translateY(-2px);
+}
+.footer-admin a:focus-visible{
+  outline:2px solid #e31b23;
+  outline-offset:4px;
+}
+@media(max-width:750px){
+  .footer-links{flex-wrap:wrap;gap:28px 36px}
+  .footer-admin{min-width:100%;padding-top:4px}
+  .footer-admin a{min-height:46px;padding:0 18px}
+  .footer-bottom{padding-bottom:100px}
 }
