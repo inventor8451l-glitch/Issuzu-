@@ -25,7 +25,7 @@ export function BrandIntro() {
     >
       <div className="brand-intro-content">
         <img
-          src="/media/isuzu-logo-intro.webp"
+          src="/media/isuzu-logo-intro.webp?v=20261129-sharp"
           alt="Isuzu"
           fetchPriority="high"
         />
@@ -55,7 +55,7 @@ export function BrandIntro() {
         }
         .brand-intro img {
           display: block;
-          width: min(88vw, 1080px);
+          width: min(84vw, 700px);
           max-height: 42vh;
           height: auto;
           object-fit: contain;
@@ -87,7 +87,7 @@ export function BrandIntro() {
           to { opacity: 1; }
         }
         @media (max-width: 600px) {
-          .brand-intro img { width: 90vw; max-height: 32vh; }
+          .brand-intro img { width: min(84vw, 520px); max-height: 30vh; }
           .brand-intro-content { gap: 24px; }
         }
         @media (prefers-reduced-motion: reduce) {
