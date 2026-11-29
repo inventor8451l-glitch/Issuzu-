@@ -8,12 +8,27 @@ export function BrandIntro() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    // Start the intro only after hydration, preventing the server-rendered
-    // logo from flashing before the animation styles are ready.
-    setMounted(true);
+    // Decode the logo before revealing it. Inline opacity prevents any
+    // pre-hydration browser paint from flashing the image.
+    let cancelled = false;
+    const logo = new Image();
+    logo.src = "/media/isuzu-logo-red.webp?v=20261129-red";
+    const reveal = () => {
+      if (!cancelled) setMounted(true);
+    };
+    if (logo.complete) {
+      logo.decode().catch(() => undefined).then(reveal);
+    } else {
+      logo.onload = () => logo.decode().catch(() => undefined).then(reveal);
+      logo.onerror = reveal;
+    }
+
     const leave = window.setTimeout(() => setLeaving(true), 2350);
     const remove = window.setTimeout(() => setVisible(false), 2850);
     return () => {
+      cancelled = true;
+      logo.onload = null;
+      logo.onerror = null;
       window.clearTimeout(leave);
       window.clearTimeout(remove);
     };
@@ -34,6 +49,7 @@ export function BrandIntro() {
           alt="Isuzu"
           fetchPriority="high"
           draggable={false}
+          style={{ opacity: mounted ? 1 : 0 }}
         />
         <div className="brand-loader" aria-label="Loading">
           <span className="loader-halo" />
