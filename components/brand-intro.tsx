@@ -25,7 +25,7 @@ export function BrandIntro() {
     >
       <div className="brand-intro-content">
         <img
-          src="/media/isuzu-logo-intro.webp?v=20261129-red"
+          src="/media/isuzu-logo-red.webp?v=20261129-red"
           alt="Isuzu"
           fetchPriority="high"
         />
